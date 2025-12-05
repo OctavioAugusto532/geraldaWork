@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Minha Trajetória — Apresentação</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+/* -------------------- MODO NORMAL (cores felizes) -------------------- */
+
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#fff0fa;
+  color:#333;
+  overflow:hidden;
+  transition: background 0.8s, color 0.8s;
+}
+
+.slide {
+  position:absolute;
+  inset:0;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .7s;
+  z-index:5;
+}
+
+.slide.active {
+  opacity:1;
+  pointer-events:auto;
+}
+
+h1 {
+  margin-bottom:20px;
+  text-align:center;
+  color:#ff43c6;
+  font-size:32px;
+}
+
+p {
+  font-size:18px;
+  max-width:700px;
+  text-align:center;
+}
+
+.slide img {
+  max-width: 90%;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+  margin: 20px auto;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+
+button {
+  margin:10px;
+  background:#ff78cf;
+  color:white;
+  border:0;
+  padding:15px 28px;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:18px;
+  transition:.25s;
+}
+
+button:hover {
+  transform:scale(1.07);
+}
+
+button + button {
+  margin-left:20px;
+}
+
+/* -------------------- MODO HACKER -------------------- */
+
+body.hacker {
+  background:black;
+  color:#00ff88;
+  font-family:"Courier New", monospace;
+  text-shadow:0 0 10px #00ff88;
+}
+
+body.hacker h1 {
+  color:#00ff88;
+  text-shadow:0 0 15px #00ff88;
+  animation:glitch 0.35s infinite;
+}
+
+body.hacker button {
+  background:#00ff88;
+  color:black;
+  font-weight:bold;
+  box-shadow:0 0 10px #00ff88;
+}
+
+.hide { display:none!important; }
+
+/* Glitch */
+@keyframes glitch {
+  0% { transform: skew(0deg); }
+  25% { transform: skew(3deg); }
+  50% { transform: skew(-3deg); }
+  75% { transform: skew(2deg); }
+  100% { transform: skew(0deg); }
+}
+
+/* -------------------- MATRIX RAIN -------------------- */
+
+#matrixRain {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:0.15;
+  display:none;
+}
+
+/* -------------------- VÍDEO DO HACK -------------------- */
+
+#hackVideo {
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  display:none;
+  z-index:9999999;
+}
+
+/* -------------------- SLIDE FINAL — EFEITOS FORTES -------------------- */
+
+#finalSlide {
+  animation: finalGlitch 0.3s infinite, finalPulse 2s infinite;
+  background: rgba(0,0,0,0.8);
+}
+
+@keyframes finalGlitch {
+  0% { filter: hue-rotate(0deg) contrast(100%); }
+  20% { filter: hue-rotate(20deg) contrast(180%); transform: skew(2deg); }
+  40% { filter: hue-rotate(-20deg) contrast(250%); transform: skew(-3deg); }
+  60% { filter: hue-rotate(40deg) contrast(140%); }
+  80% { filter: hue-rotate(-40deg) contrast(200%); }
+  100% { filter: hue-rotate(0deg) contrast(100%); }
+}
+
+@keyframes finalPulse {
+  0% { text-shadow:0 0 10px #00ff88; }
+  50% { text-shadow:0 0 40px #00ff88; }
+  100% { text-shadow:0 0 10px #00ff88; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- -------------------- SLIDES NORMAIS -------------------- -->
+
+<div class="slide active" id="slide1">
+  <h1>🌞 Escola Raio do Sol</h1>
+  <p>Onde tudo começou — meus primeiros passos, minhas primeiras curiosidades, o começo de tudo.</p>
+  <img src="raiosol.jpeg">
+  <div>
+    <button onclick="nextSlide()">Próximo →</button>
+  </div>
+</div>
+<!-- SLIDE: Colégio Leonardo da Vinci (INSERIR APÓS slide1) -->
+<div class="slide" id="slide2">
+  <h1>🏫 Colégio Leonardo da Vinci</h1>
+  <p>
+    Um lugar que me fez ampliar o olhar — professores que desafiaram a pensar diferente,
+    projetos que me puxaram pra frente e aquele sentimento de que eu podia ir mais longe.
+    Foi aqui que percebi que curiosidade + trabalho dá resultado.
+  </p>
+  <img src="davinci.jpeg" alt="Colégio Leonardo da Vinci">
+  <div>
+    <button onclick="prevSlide()">← Voltar</button>
+    <button onclick="nextSlide()">Próximo →</button>
+  </div>
+</div>
+
+<div class="slide" id="slide3">
+  <h1>😷 Pandemia — 2020</h1>
+  <p>Um período difícil, mas que me ensinou disciplina, foco e adaptação. Cresci em silêncio.</p>
+  <img src="freefire.jpeg">
+  <div>
+    <button onclick="prevSlide()">← Voltar</button>
+    <button onclick="nextSlide()">Próximo →</button>
+  </div>
+</div>
+
+<div class="slide" id="slide4">
+  <h1>🏫 Escola Irmã Maria</h1>
+  <p>Um novo ambiente, novas pessoas, novos desafios. Evolução pura.</p>
+  <img src="irma.jpg">
+  <div>
+    <button onclick="prevSlide()">← Voltar</button>
+    <button onclick="nextSlide()">Próximo →</button>
+  </div>
+</div>
+<!-- SLIDE: Amigos Deixados para Trás (INSERIR antes do slide da Wilson Lopes) -->
+<div class="slide" id="slide5">
+  <h1>💔 Amigos Deixados para Trás</h1>
+  <p>
+    Nem todo mundo segue junto o tempo todo. Algumas pessoas ficaram no caminho —
+    e isso ensinou mais do que eu imaginava: a valorizar o que importa, a aceitar perdas
+    e a seguir em frente com o que aprendi com cada uma dessas relações.
+  </p>
+  <img src="proerd.jpeg" alt="Amigos">
+  <div>
+    <button onclick="prevSlide()">← Voltar</button>
+    <button onclick="nextSlide()">Próximo →</button>
+  </div>
+</div>
+
+<div class="slide" id="slide6">
+  <h1>🎓 Prof. Wilson Lopes do Couto</h1>
+  <p>A fase da maturidade. O momento que comecei a olhar pro futuro com seriedade.</p>
+  <img src="wilson.jpeg">
+  <div>
+    <button onclick="prevSlide()">← Voltar</button>
+    <button onclick="startHacker()">Futuro →</button>
+  </div>
+</div>
+
+
+<!-- -------------------- SLIDES DO FUTURO -------------------- -->
+
+<div class="slide" id="future1">
+  <h1>💻 Cybersegurança</h1>
+  <p>
+    Eu quero trabalhar com aquilo que mexe com lógica, estratégia e proteção.<br>
+    Quero entender ataques, prever riscos, construir sistemas fortes e inteligentes.<br><br>
+    É mais do que uma profissão — é um campo onde eu quero deixar minha marca.
+  </p>
+</div>
+
+<div class="slide" id="future2">
+  <h1>🎓 Ciência da Computação</h1>
+  <p>
+    A faculdade é o próximo grande passo: aprender, experimentar, errar e crescer.<br>
+    É onde tudo começa a virar vida real — projetos, código e futuro.
+  </p>
+</div>
+
+<div class="slide" id="future3">
+  <h1>✈ Trabalhar no Exterior</h1>
+  <p>
+    Eu quero viver do meu conhecimento, conhecer outros lugares, culturas e desafios.<br>
+    Quero ganhar experiência real, ver como o mundo funciona e deixar minha contribuição.
+  </p>
+</div>
+
+<!-- SLIDES DAS MÚSICAS -->
+
+<div class="slide" id="future4">
+  <h1>All Hope Is Gone</h1>
+  <p>A que veio na cabeça primeiro — intensa, direta, marcou momentos.</p>
+  <img   img src="slipknot.jpg"></img>
+</div>
+
+<div class="slide" id="future5">
+  <h1>Megadeth</h1>
+  <p>Uma das mais emocionais. Bate de um jeito diferente, lembra fases importantes.</p>
+  <img   img src="megadeth.jpg"></img>
+</div>
+
+<div class="slide" id="future6">
+  <h1>I Thought The Future Would Be Cooler</h1>
+  <p>A música que mais combina com a visão de futuro: estranha, melancólica e linda.</p>
+  <img  img src="yatch.jpg"></img>
+</div>
+<!-- SLIDE: Vídeo de Encerramento (INSERIR ANTES DO SLIDE FINAL) -->
+<div class="slide" id="future7">
+  <h1>📽 Vídeo de Encerramento</h1>
+  <p>
+    Uma pequena conclusão visual — um fechamento da minha trajetória, do passado,
+    do presente e do que eu quero construir daqui pra frente.
+  </p>
+
+  <!-- você pode substituir o src pelo nome do seu arquivo -->
+  <video width="70%" height="60%" controls src="WhatsApp Video 2025-12-04 at 23.22.46.mp4"></video>
+
+  <p>Clique na tela para avançar →</p>
+</div>
+
+<!-- SLIDE FINAL -->
+
+<div class="slide" id="future8">
+  <h1 id="finalSlide">⚠ SISTEMA ENCERRADO<br>OBRIGADO POR ASSISTIR</h1>
+  <p>
+    Arquivos protegidos.<br>
+    Conexões encerradas.<br>
+    Acesso finalizado.
+  </p>
+</div>
+
+
+<!-- CANVAS MATRIX -->
+<canvas id="matrixRain"></canvas>
+
+<!-- VÍDEO -->
+<video id="hackVideo"></video>
+
+<script>
+
+/* -------------------- SLIDES NORMAIS -------------------- */
+
+let current = 1;
+let hackerMode = false;
+
+function showSlide(n) {
+  document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+  document.getElementById("slide" + n)?.classList.add("active");
+}
+
+function nextSlide() {
+  if (!hackerMode) { current++; showSlide(current); }
+}
+
+function prevSlide() {
+  if (!hackerMode) { current--; showSlide(current); }
+}
+
+/* -------------------- MODO HACKER -------------------- */
+
+const video = document.getElementById("hackVideo");
+const matrix = document.getElementById("matrixRain");
+const ctx = matrix.getContext("2d");
+
+async function startHacker() {
+  hackerMode = true;
+
+  document.querySelectorAll("button").forEach(b => b.classList.add("hide"));
+
+  video.src = "dedsec.mp4";
+  video.style.display = "block";
+
+  await video.requestFullscreen().catch(()=>{});
+  await video.play().catch(()=>{});
+}
+
+video.onended = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+
+  video.style.display = "none";
+  document.body.classList.add("hacker");
+
+  matrix.style.display = "block";
+  startMatrixRain();
+
+  showFutureSlide(1);
+};
+
+/* -------------------- SLIDES FUTUROS -------------------- */
+
+let fIndex = 1;
+
+function showFutureSlide(n) {
+  document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+  document.getElementById("future" + n)?.classList.add("active");
+
+  document.getElementById("future" + n).onclick = () => {
+    fIndex++;
+    if (document.getElementById("future" + fIndex)) {
+      showFutureSlide(fIndex);
+    }
+  };
+}
+
+/* -------------------- MATRIX RAIN -------------------- */
+
+function startMatrixRain() {
+  matrix.width = window.innerWidth;
+  matrix.height = window.innerHeight;
+
+  const letters = "アァカサタナハマヤャラワガザダバパ0123456789";
+  const drops = [];
+  const fontSize = 16;
+  const columns = matrix.width / fontSize;
+
+  for (let i = 0; i < columns; i++) drops[i] = 1;
+
+  function draw() {
+  // Apaga devagar (efeito rastro)
+  ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+  ctx.fillRect(0, 0, matrix.width, matrix.height);
+
+  // COR DAS LETRAS (você tinha apagado isso)
+  ctx.fillStyle = "#00ff88";
+  ctx.globalAlpha = 0.38;
+
+  ctx.font = fontSize + "px monospace";
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > matrix.height && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  }
+}
+
+
+  setInterval(draw, 80);
+}
+
+</script>
+
+</body>
+</html>
